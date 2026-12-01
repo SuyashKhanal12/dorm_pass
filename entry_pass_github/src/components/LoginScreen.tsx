@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ChevronLeft, IdCard, Mail, ShieldCheck, User } from "lucide-react";
 import type { SessionUser } from "@/lib/types";
+import { DEMO_ENTRY, DEMO_NAME } from "@/lib/demo";
 import { Alert, Seal, Spinner, TextField, type ToastTone } from "./ui";
 
 const CODE_LENGTH = 6;
@@ -169,6 +170,17 @@ export default function LoginScreen({
     [busy, entry, name, onSignedIn]
   );
 
+  async function startDemo() {
+    setError("");
+    setBusy(true);
+    try {
+      const { ok, data } = await postLogin({ entry: DEMO_ENTRY, name: DEMO_NAME });
+      if (ok && data.user) onSignedIn(data.user);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function submitDetails(e: FormEvent) {
     e.preventDefault();
     if (!busy && entry.trim() && name.trim()) void requestCode();
@@ -234,6 +246,9 @@ export default function LoginScreen({
                     <ArrowRight size={18} aria-hidden="true" />
                   </>
                 )}
+              </button>
+              <button className="btn full demo-btn" type="button" onClick={() => void startDemo()} disabled={busy}>
+                Try the demo (no email or GPS needed)
               </button>
             </form>
           </section>

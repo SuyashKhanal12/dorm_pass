@@ -2,6 +2,17 @@
 
 Hostel exit and return passes for **IIT Delhi Abu Dhabi**. Students request to leave from inside their hostel, with their location verified by GPS. Staff at KCA1, KCA2 and KCA3 approve requests in real time, and everyone sees updates within seconds.
 
+## Try the demo
+
+The real app needs an institutional email code and a GPS fix inside a hostel, so there is a browser-only demo.
+
+1. Open the live site and click **Try the demo**, or sign in with roll number `25a1cseb0027` and first name `Suyash`.
+2. Send an exit request. The location check is simulated.
+3. Tap **Staff view** (top right) to approve or reject it, check who is outside, and open the logs and reports.
+4. Tap **Student view**, request check-in, then approve it as staff to finish the trip.
+
+Demo data is seeded with sample students and lives only in your browser's localStorage. Demo sessions make no server calls, so real data is never touched, and signing out resets it.
+
 ## Features
 
 **Students**

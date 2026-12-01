@@ -1,5 +1,7 @@
 /** Business rules shared by the API routes and the UI. */
 
+import { isDemoActive } from "./demo";
+
 /** Exit and entry requests that staff haven't acted on lapse after this long. */
 export const REQUEST_TIMEOUT_MS = 3 * 60 * 1000;
 
@@ -17,5 +19,6 @@ export function abuDhabiHour(now: Date = new Date()): number {
 }
 
 export function isExitCurfew(now: Date = new Date()): boolean {
+  if (isDemoActive()) return false;
   return abuDhabiHour(now) < EXIT_OPENS_HOUR;
 }

@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import type { HostelId } from "./types";
 import { closestHostel, hostelAt } from "./geo";
+import { isDemoActive } from "./demo";
 
 export type LocState = "idle" | "asking" | "ok" | "outside" | "denied" | "unavailable";
 
@@ -24,6 +25,14 @@ export function useHostelLocation(): HostelLocation {
   const [nearest, setNearest] = useState<HostelLocation["nearest"]>(null);
 
   const locate = useCallback<HostelLocation["locate"]>((done) => {
+    if (isDemoActive()) {
+      setState("ok");
+      setZone("KCA1");
+      setAccuracy(10);
+      setNearest(null);
+      done?.("KCA1", "ok");
+      return;
+    }
     if (typeof navigator === "undefined" || !navigator.geolocation) {
       setState("unavailable");
       done?.(null, "unavailable");

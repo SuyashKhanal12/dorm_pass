@@ -21,6 +21,8 @@ export default function AppHeader({
   onSignOut,
   pendingCount,
   outsideCount,
+  demo,
+  onSwitchDemo,
 }: {
   user: SessionUser;
   view: View;
@@ -28,6 +30,8 @@ export default function AppHeader({
   onSignOut: () => void;
   pendingCount: number;
   outsideCount: number;
+  demo?: boolean;
+  onSwitchDemo?: () => void;
 }) {
   const items: NavItem[] = user.isAdmin
     ? [
@@ -81,6 +85,11 @@ export default function AppHeader({
             <span className="account-name">{user.name}</span>
             <span className="account-sub">{subtitle}</span>
           </div>
+          {demo && (
+            <button type="button" className="demo-switch" onClick={onSwitchDemo}>
+              {user.isAdmin ? "Student view" : "Staff view"}
+            </button>
+          )}
           <button type="button" className="icon-btn" onClick={onSignOut} aria-label="Sign out" title="Sign out">
             <LogOut size={18} aria-hidden="true" />
           </button>

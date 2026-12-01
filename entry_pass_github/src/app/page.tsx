@@ -6,6 +6,7 @@ import { matchesEntryScope, matchesExitScope } from "@/lib/scope";
 import { REQUEST_TIMEOUT_MS } from "@/lib/rules";
 import { isToday } from "@/lib/format";
 import { useHostelLocation } from "@/lib/useHostelLocation";
+import { demoUser, installDemoFetch, isDemoActive, setDemoRole } from "@/lib/demo";
 import AppHeader, { type View } from "@/components/AppHeader";
 import LoginScreen from "@/components/LoginScreen";
 import ReportsView from "@/components/ReportsView";
@@ -14,6 +15,8 @@ import { LeaveRequestsView, LogsView, OutsideView } from "@/components/StaffView
 import { ConfirmDialog, Seal, Spinner, ToastRegion, type ToastMessage, type ToastTone } from "@/components/ui";
 
 const POLL_MS = 5000;
+
+installDemoFetch();
 
 const PATCH_MESSAGES: Record<string, string> = {
   approve_exit: "Exit approved. The student is now outside.",
@@ -126,6 +129,18 @@ export default function GatePassApp() {
     },
     [notify, loadRequests, loadReports]
   );
+
+  function switchDemoRole() {
+    const next = user?.isAdmin ? "student" : "staff";
+    setDemoRole(next);
+    const u = demoUser();
+    if (!u) return;
+    setUser(u);
+    setView(u.isAdmin ? "security" : "student");
+    window.scrollTo({ top: 0 });
+    void loadRequests();
+    void loadReports();
+  }
 
   async function signOut() {
     try {
@@ -308,9 +323,17 @@ export default function GatePassApp() {
           if (next === "reports") void loadReports();
         }}
         onSignOut={signOut}
+        demo={isDemoActive()}
+        onSwitchDemo={switchDemoRole}
         pendingCount={pending.length}
         outsideCount={outNow.length}
       />
+
+      {isDemoActive() && (
+        <div className="demo-banner" role="note">
+          Demo mode: sample data stored only in your browser. Email code and location checks are skipped. Send a request, then tap Staff view to approve it.
+        </div>
+      )}
 
       <main className="app-main" data-view={view}>
         {/* Forms live in views that stay mounted, so a half-written request survives a tab switch. */}
