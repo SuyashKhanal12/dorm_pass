@@ -1,6 +1,12 @@
 # GatePass
 
-Hostel exit and return passes for **IIT Delhi Abu Dhabi**. Students request to leave from inside their hostel, with their location verified by GPS. Staff at KCA1, KCA2 and KCA3 approve requests in real time, and everyone sees updates within seconds.
+GatePass is a web application to manage the issuance of passes to exit and re-enter the hostel at IIT Delhi Abu Dhabi. You send in a request for the pass from your phone and the app checks your GPS location along with it. It shows different screens for different roles and the logs can be exported to a CSV file.
+
+I used one-time codes sent over email for sign-in since nobody remembers their hostel portal password anyway. Rate-limited it too just in case.
+
+Developed using Next.js, TypeScript and React. Used Upstash Redis as storage and Vercel to host the application.
+
+Live: [dormpass.vercel.app](https://dormpass.vercel.app)
 
 ## Try the demo
 
